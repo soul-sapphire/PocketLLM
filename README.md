@@ -1,123 +1,88 @@
-<div align="center"> 
- 
- # .✦ ݁˖ PortableLM (PrivatePixelPrompt) .✦ ݁˖
+\# PocketLLM
 
-</div>
 
-**PortableLM** is a fully air-gapped, zero-dependency, plug-and-play local AI environment designed to run seamlessly from your **local hard drive** or a **portable USB/SSD**. It bypasses complex installations — natively executing large language models, image generation, and high-quality text-to-speech directly on your hardware with no internet required.
 
-With a unified architecture, you can initialize your AI models once and carry them with you across **Windows, macOS, Linux, and Android (Termux)**.
+\*\*PocketLLM\*\* is a portable, offline-ready AI setup that lets you run local language models directly from a USB drive or local folder—no cloud account or constant internet connection required after setup.
 
----
 
-## Core Features
 
-*   **Multi-Modal AI Hub:** A single interface for **Text Chat (LLM)**, **Image Generation (Stable Diffusion)**, and **Text-to-Speech (Piper TTS)**.
-*   **Persistent Image Library:** Generated images are automatically saved to `Shared/chat_data/generated_images/` with sidecar metadata. Browse, view full-screen, reuse prompt parameters, download, or delete images directly from the built-in Image Library gallery.
-*   **Aspect Ratio & Live Step Progress:** Image generator includes Aspect Ratio selectors (**16:9 Landscape**, **9:16 Portrait**, **1:1 Square**, **Custom**) and a real-time progress bar showing active step counts (`Step 1 / 20` ... `20 / 20`) and ETA calculations.
-*   **Persistent Audio Library:** Generated TTS speech files are saved to `Shared/chat_data/tts_output/` with sidecar metadata. Listen with the inline player, reuse text, download, or delete clips from the Audio Library gallery.
-*   **Lightweight Model Options:** Includes ultra-fast local LLM models like **Liquid AI LFM2.5 230M** (`LFM2.5-230M.Q4_K_M.gguf`), Gemma 2, Llama 3, and Qwen.
-*   **Zero Dependency Setup:** Ships with portable Python and isolated engine binaries. No system permissions, registry edits, or package managers required.
-*   **Cross-Platform:** Uses an intelligent `Shared` volume system — download your AI models *once*, and use them natively on **Windows, macOS, Linux, and Android (Termux)**.
-*   **Fully Offline:** Runs completely air-gapped after initial setup. Your data never leaves your machine.
-*   **Network Proxied UI:** The custom Python HTTP server serves a blazing-fast dark mode UI. Access the AI from your phone or tablet on the same WiFi — no CORS headaches.
+\## Features
 
----
+\* \*\*Portable \& Offline:\*\* Runs locally from a folder or USB drive (8 GB minimum, 16 GB recommended).
 
-## Feature Modules
+\* \*\*Cross-Platform Support:\*\* Includes install, start, and uninstall scripts for \*\*Windows\*\*, \*\*Mac\*\*, \*\*Linux\*\*, and \*\*Android\*\*.
 
-### 💬 Local Chat (LLM)
-Powered by **Ollama**, run world-class models like Liquid AI LFM2.5 230M, Gemma 2, Llama 3, and Qwen entirely locally. Full support for custom `.gguf` models and advanced system instructions.
+\* \*\*Curated Model Menu:\*\* Choose from preset standard and uncensored models during setup, or bring your own \*\*HuggingFace GGUF\*\* model.
 
-### 🎨 Image Generation
-Powered by **Stable Diffusion** (`stable-diffusion.cpp`), generate high-quality images using CyberRealistic v3.3. Supports aspect ratio presets (16:9, 9:16, 1:1, Custom), sampler selection, seeds, and real-time step progress tracking.
+\* \*\*Built-in Fast Chat UI:\*\* Comes with a lightweight local web interface (`FastChatUI.html` + `chat\_server.py`).
 
-### 🎙️ Text-to-Speech (TTS)
-Powered by **Piper**, transform text into natural-sounding speech instantly. Includes 5+ high-quality female and male voices (Amy, Lili, Kusal, Arctic, Lessac, Alan) with persistent sidecar storage and full Audio Library management.
 
----
 
-## System Requirements
+\## Included Preset Models
 
--   **Storage:** USB 3.0+ flash drive or SSD with at least **12 GB** free (for Chat + Image + TTS models).
--   **RAM:** At least **4 GB - 8 GB** for base models (e.g. Liquid AI LFM2.5 230M), **16 GB** recommended for multi-modal workloads.
--   **OS:** Windows 10/11, macOS (Intel/Silicon), modern Linux distributions, or Android (Termux).
+During setup, you can pick one or more of the following models (or add a custom GGUF URL):
 
----
+1\. \*\*Liquid AI LFM2.5 230M\*\* (\~0.15 GB) — `\[STANDARD]` Super lightweight \& ultra fast
 
-## Folder Architecture
+2\. \*\*Gemma 2 2B Abliterated\*\* (\~1.6 GB) — `\[UNCENSORED]` Recommended for most users, blazing fast
 
-```text
-[PortableLM Drive]
- ├── 📁 Android    # Native Termux / Android installers & scripts
- ├── 📁 Linux      # Native Linux (Ubuntu/Debian) launchers & installers
- ├── 📁 Mac        # Native macOS (Intel/Silicon) launchers & installers
- ├── 📁 Windows    # Native Windows launchers & installers
- └── 📁 Shared     # Unified Cross-Platform Data System
-      ├── 📁 bin         (Isolated engine binaries: Ollama, Stable Diffusion, Piper)
-      ├── 📁 chat_data   (Persistent chat history, generated_images, and tts_output)
-      ├── 📁 models      (LLM weights, SD checkpoints, and Piper voice models)
-      └── 📁 vendor      (Local UI assets: JS/CSS/Fonts for 100% offline usage)
-```
+3\. \*\*Gemma 4 E4B Ultra Uncensored Heretic\*\* (\~5.34 GB) — `\[UNCENSORED]`
 
----
+4\. \*\*Qwen 3.5 9B Uncensored Aggressive\*\* (\~5.2 GB) — `\[UNCENSORED]`
 
-## Quick Start
+5\. \*\*NemoMix Unleashed 12B\*\* (\~7.0 GB) — `\[UNCENSORED]` Heavyweight
 
-### Step 1: Initialize & Download
-Run the install script for your platform. This will prompt you to select your preferred LLM model (including Liquid AI LFM2.5 230M) and download execution engines.
+6\. \*\*Dolphin 2.9 Llama 3 8B\*\* (\~4.9 GB) — `\[UNCENSORED]`
 
-| Platform | Command |
-|---|---|
-| **Windows** | Double-click `Windows/install.bat` |
-| **macOS** | Open Terminal -> drag `Mac/install.command` -> Enter |
-| **Linux** | `bash Linux/install.sh` |
-| **Android** | `bash Android/install.sh` |
+7\. \*\*Phi-3.5 Mini 3.8B\*\* (\~2.2 GB) — `\[STANDARD]` Lightweight
 
-### Step 2: Launch
-| Platform | Command |
-|---|---|
-| **Windows** | `Windows/start-fast-chat.bat` |
-| **macOS** | `Mac/start.command` |
-| **Linux** | `bash Linux/start.sh` |
-| **Android** | `bash Android/start.sh` |
+\* \*\*\[C] Custom:\*\* Enter your own HuggingFace GGUF URL.
 
-The server will start, and your browser will open to `http://localhost:3333`.
 
----
 
-## LAN Mobile Access
+\## Quick Start
 
-Use your PC's AI from your phone or tablet on the same network:
 
-1. Ensure the app is running on your PC.
-2. The terminal will show a **Network Access** IP (e.g., `http://192.168.1.15:3333`).
-3. Open that URL on your mobile browser.
-4. Generate text, images, or speech directly from your mobile device!
 
----
+\### Windows
 
-## Privacy Policy
+1\. Clone or download this repository into a folder without spaces if possible (e.g., `C:\\PocketLLM`).
 
-PortableLM runs 100% offline after initial setup. No data—including chat history, generated images, or voice outputs—ever leaves your machine. No telemetry, no analytics, no cloud dependencies, no hidden phone-home requests.
+2\. Open the `Windows` folder and run `install.bat`.
 
-What we do **NOT** collect:
-- Personal information
-- Usage statistics
-- AI prompts or responses
-- Generated content
-- Hardware or system data
+3\. Follow the prompts to pick the model(s) you want to download.
 
-By using PortableLM, you retain full ownership of all content you generate.
+4\. Once setup finishes, run `start-fast-chat.bat` to launch the local chat interface.
 
----
 
-## License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+\### macOS
 
-Copyright (c) 2026 **Mohd Abuzar**
+\* Open the `Mac` folder and run `install.command`, then `start.command`.
 
----
 
-> *PortableLM — Your Personal, Portable AI Command Center.*
+
+\### Linux \& Android
+
+\* Open the `Linux` or `Android` folder and run `install.sh`, then `start.sh`.
+
+
+
+\## Project Structure
+
+\* `Android/`, `Linux/`, `Mac/`, `Windows/` — Platform-specific install, start, and uninstall scripts
+
+\* `Shared/FastChatUI.html` \& `Shared/chat\_server.py` — Local web chat UI and backend server
+
+\* `Shared/config/models.json` — Model preset definitions
+
+\* `Shared/scripts/` — Helper scripts for config querying, UI assets, and cleanup
+
+
+
+\## License \& Attribution
+
+This repository is licensed under the \*\*MIT License\*\* (see the `LICENSE` file).  
+
+Originally based on \*\*PortableLM\*\* / \*\*PrivateOnPremPortableLM\*\* — Copyright (c) 2026 Mohd Abuzar.
+
